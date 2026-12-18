@@ -66,7 +66,7 @@ Los bloqueos activos están registrados con evidencia en [PENDIENTES.md](PENDIEN
 ## 2. Usar el dashboard ya desplegado
 
 - Frontend: https://dashboard-garmin-azure.vercel.app/
-- Backend: https://dashboard-garmin.onrender.com/ (plan gratuito de Render — si nadie lo usó en un rato, la primera petición tarda mientras el servicio despierta)
+- Backend: `dashboard-garmin.onrender.com` (plan gratuito de Render, actualmente suspendido; hay que reactivarlo o desplegarlo de nuevo antes de usar el dashboard)
 
 Flujo:
 
