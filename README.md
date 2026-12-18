@@ -61,7 +61,7 @@ npm run smoke
 Por defecto usa `http://localhost:4000`. Para otra URL:
 
 ```bash
-npm run smoke -- --base-url=https://dashboard-garmin.onrender.com
+npm run smoke -- --base-url=https://tu-backend.example.com
 ```
 
 También puede definirse `API_BASE_URL`.
@@ -73,11 +73,11 @@ El backend también registra shutdown limpio ante `SIGTERM` y `SIGINT`, importan
 ## Sitios publicados
 
 - Vercel: https://dashboard-garmin-azure.vercel.app/
-- Render: https://dashboard-garmin.onrender.com/
+- Backend en Render: suspendido. El dashboard está vinculado a la cuenta del autor y no ofrece acceso público, así que la portada de Vercel funciona como presentación del proyecto.
 
 ## Despliegue
 
-La aplicación está desplegada tanto en Vercel como en Render y vinculada a este repositorio de GitHub.
+El frontend está desplegado en Vercel y vinculado a este repositorio de GitHub. El backend se desplegaba en Render y está suspendido; para volver a usarlo, despliégalo de nuevo siguiendo [GUIA.md](GUIA.md).
 
 El servicio de Render utiliza una instancia gratuita, por lo que puede entrar en suspensión después de periodos de inactividad y presentar demora en la primera solicitud mientras vuelve a iniciar.
 
