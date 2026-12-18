@@ -38,7 +38,7 @@ test("landing page does not import authenticated data services", async () => {
   assert.doesNotMatch(landing, /heatmapData/);
 });
 
-test("Vercel rewrites application routes to the Vite entry point", async () => {
+test("Vercel rewrites application routes to the empty SPA shell", async () => {
   const config = JSON.parse(await readClientFile("vercel.json"));
-  assert.deepEqual(config.rewrites, [{ source: "/(.*)", destination: "/index.html" }]);
+  assert.deepEqual(config.rewrites, [{ source: "/(.*)", destination: "/spa.html" }]);
 });
