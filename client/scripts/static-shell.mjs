@@ -3,6 +3,8 @@
 // The app replaces the root container's children on mount, so users with JS see no change.
 // Usage: node scripts/static-shell.mjs <built index.html>
 import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const decode = (s) => s.replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -46,7 +48,9 @@ export function injectShell(html) {
   return out;
 }
 
-const file = process.argv[2];
+// Only when run directly: prerender.mjs imports injectShell as its fallback.
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
+const file = isDirectRun ? process.argv[2] : null;
 if (file) {
   writeFileSync(file, injectShell(readFileSync(file, "utf8")));
   console.log(`static-shell: injected crawler content into ${file}`);

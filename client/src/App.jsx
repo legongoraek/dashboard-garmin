@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
+import { CssBaseline, ThemeProvider } from "@mui/material";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import SourcesShortcut from "./components/SourcesShortcut";
@@ -9,27 +9,13 @@ import DataSourcesPage from "./pages/DataSourcesPage";
 import ImportedActivityPage from "./pages/ImportedActivityPage";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
+import { theme } from "./theme";
 import { wakeUpBackend } from "./services/garminApi";
 import {
   clearSession,
   hasStoredSession,
   storeSession,
 } from "./services/sessionRouting";
-
-const theme = createTheme({
-  palette: {
-    mode: "light",
-    primary: {
-      main: "#1976d2",
-    },
-    background: {
-      default: "#f5f7fb",
-    },
-  },
-  shape: {
-    borderRadius: 14,
-  },
-});
 
 export default function App() {
   const navigate = useNavigate();
