@@ -153,7 +153,7 @@ export default function LandingPage({ hasSession = false }) {
       >
         <Container maxWidth="lg">
           <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 72 } }}>
-            <Stack direction="row" alignItems="center" spacing={1.5} sx={{ flexGrow: 1 }}>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexGrow: 1 }}>
               <Box
                 sx={{
                   position: "relative",
@@ -181,8 +181,7 @@ export default function LandingPage({ hasSession = false }) {
             <Stack
               direction="row"
               spacing={0.5}
-              alignItems="center"
-              sx={{ display: { xs: "none", md: "flex" } }}
+              sx={{ alignItems: "center", display: { xs: "none", md: "flex" } }}
             >
               {["Capacidades", "Tecnología", "Privacidad"].map((label, i) => (
                 <Button
@@ -236,9 +235,9 @@ export default function LandingPage({ hasSession = false }) {
       <Box component="main">
         <Box component="section" id="inicio" sx={{ py: { xs: 8, md: 12 } }}>
           <Container maxWidth="lg">
-            <Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 6, md: 4 }} alignItems="center">
+            <Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 6, md: 4 }} sx={{ alignItems: "center" }}>
               <Stack spacing={3} sx={{ flex: 1, textAlign: { xs: "center", md: "left" } }}>
-                <Stack direction="row" spacing={1} justifyContent={{ xs: "center", md: "flex-start" }}>
+                <Stack direction="row" spacing={1} sx={{ justifyContent: { xs: "center", md: "flex-start" } }}>
                   <SectionEyebrow>Trail log · proyecto independiente</SectionEyebrow>
                 </Stack>
 
@@ -263,9 +262,7 @@ export default function LandingPage({ hasSession = false }) {
 
                 <Stack
                   direction={{ xs: "column", sm: "row" }}
-                  spacing={1.5}
-                  justifyContent={{ xs: "center", md: "flex-start" }}
-                >
+                  spacing={1.5} sx={{ justifyContent: { xs: "center", md: "flex-start" } }}>
                   {hasSession && (
                     <Button
                       component={RouterLink}
@@ -386,7 +383,7 @@ export default function LandingPage({ hasSession = false }) {
               </Box>
 
               <Stack spacing={3} sx={{ flex: 1 }}>
-                <Stack direction="row" flexWrap="wrap" gap={1} useFlexGap>
+                <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 1 }}>
                   {stack.map((technology) => (
                     <Chip
                       key={technology}
@@ -406,7 +403,7 @@ export default function LandingPage({ hasSession = false }) {
 
                 <Box sx={{ p: 3, border: `1px solid ${hairline}`, borderRadius: "4px", bgcolor: panel }}>
                   <Stack spacing={1.5}>
-                    <Stack direction="row" spacing={1.5} alignItems="center">
+                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
                       <SecurityRounded sx={{ color: trail }} />
                       <Typography sx={{ fontFamily: mono, fontWeight: 600 }}>
                         Autenticación y MFA
@@ -454,7 +451,7 @@ export default function LandingPage({ hasSession = false }) {
 
         <Box component="section" id="acceso" sx={{ py: { xs: 8, md: 11 }, borderTop: `1px solid ${hairline}` }}>
           <Container maxWidth="md">
-            <Stack spacing={3} alignItems="center" textAlign="center">
+            <Stack spacing={3} sx={{ alignItems: "center", textAlign: "center" }}>
               <Typography sx={{ fontFamily: display, fontWeight: 700, fontSize: { xs: "2.1rem", md: "2.6rem" } }}>
                 {hasSession ? "Explora la implementación o entra a tu dashboard." : "Explora la implementación."}
               </Typography>
@@ -507,10 +504,7 @@ export default function LandingPage({ hasSession = false }) {
         <Container maxWidth="lg">
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            spacing={1.5}
-            justifyContent="space-between"
-            alignItems={{ xs: "flex-start", sm: "center" }}
-          >
+            spacing={1.5} sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between" }}>
             <Typography sx={{ color: mist, fontFamily: mono, fontSize: "0.82rem" }}>
               Garmin Dashboard · Proyecto web independiente
             </Typography>

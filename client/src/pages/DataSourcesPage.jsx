@@ -177,7 +177,7 @@ export default function DataSourcesPage() {
               <Stack spacing={2}>
                 <Typography variant="h6" fontWeight={800}>Providers</Typography>
 
-                <Stack direction="row" justifyContent="space-between" alignItems="center" gap={2}>
+                <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                   <Box>
                     <Typography fontWeight={700}>Garmin Connect</Typography>
                     <Typography variant="body2" color="text.secondary">Integración personal actual.</Typography>
@@ -185,12 +185,12 @@ export default function DataSourcesPage() {
                   {statusChip(Boolean(providers.garmin?.configured), true)}
                 </Stack>
 
-                <Stack direction="row" justifyContent="space-between" alignItems="center" gap={2}>
+                <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                   <Box>
                     <Typography fontWeight={700}>Strava</Typography>
                     <Typography variant="body2" color="text.secondary">OAuth2 + actividades + streams hacia canonical/IndexedDB.</Typography>
                   </Box>
-                  <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" justifyContent="flex-end">
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "flex-end", flexWrap: "wrap" }}>
                     {statusChip(Boolean(providers.strava?.configured), Boolean(providers.strava?.authorized))}
                     {providers.strava?.authorized ? (
                       <>
@@ -207,7 +207,7 @@ export default function DataSourcesPage() {
                   </Stack>
                 </Stack>
 
-                <Stack direction="row" justifyContent="space-between" alignItems="center" gap={2}>
+                <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                   <Box>
                     <Typography fontWeight={700}>FIT</Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -217,7 +217,7 @@ export default function DataSourcesPage() {
                   {statusChip(Boolean(providers.fit?.configured), false)}
                 </Stack>
 
-                <Stack direction="row" justifyContent="space-between" alignItems="center" gap={2}>
+                <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                   <Box>
                     <Typography fontWeight={700}>Garmin Developer Program</Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -227,7 +227,7 @@ export default function DataSourcesPage() {
                   {statusChip(Boolean(providers.garmin_official?.configured), false)}
                 </Stack>
 
-                <Stack direction="row" justifyContent="space-between" alignItems="center" gap={2}>
+                <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                   <Box>
                     <Typography fontWeight={700}>PostgreSQL + PostGIS</Typography>
                     <Typography variant="body2" color="text.secondary">
@@ -244,7 +244,7 @@ export default function DataSourcesPage() {
                       </Typography>
                     )}
                   </Box>
-                  <Stack direction="row" spacing={1} alignItems="center">
+                  <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     {statusChip(Boolean(readiness?.persistence?.postgresPostgisConfigured), false)}
                     <Button
                       size="small"
@@ -293,7 +293,7 @@ export default function DataSourcesPage() {
                 <Typography variant="h6" fontWeight={800}>Actividades canónicas locales</Typography>
                 {!imports.length && <Typography color="text.secondary">Todavía no hay actividades importadas o sincronizadas.</Typography>}
                 {imports.map((detail) => (
-                  <Stack key={detail.activity.activityUid} direction="row" justifyContent="space-between" alignItems="center" gap={2}>
+                  <Stack key={detail.activity.activityUid} direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                     <Box>
                       <Typography fontWeight={700}>{detail.activity.name || detail.activity.activityUid}</Typography>
                       <Typography variant="body2" color="text.secondary">
