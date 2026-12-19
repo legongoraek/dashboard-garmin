@@ -85,7 +85,7 @@ export default function ActivityExplorerPage() {
                         {activity.startedAtLocal || activity.startedAtUtc || "Fecha no disponible"}
                       </Typography>
                     </Box>
-                    <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+                    <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
                       <Chip label={activity.activityTypeNorm} />
                       <Chip label={formatDistance(activity.distanceM)} variant="outlined" />
                       <Chip label={formatDuration(activity.durationS)} variant="outlined" />

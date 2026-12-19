@@ -52,7 +52,7 @@ export default function ImportedActivityPage() {
             <>
               <Card><CardContent><Stack spacing={2}>
                 <Typography variant="h4" fontWeight={800}>{activity.name || activity.activityUid}</Typography>
-                <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
                   <Chip label={activity.source} color="primary" />
                   <Chip label={activity.activityTypeNorm} />
                   <Chip label={formatDistance(activity.distanceM)} variant="outlined" />

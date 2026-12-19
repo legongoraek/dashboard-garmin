@@ -90,13 +90,13 @@ export default function LocalMultisourceInsights({ refreshToken = "", endDate })
 
           {data && (
             <>
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
                 <Chip label={`${data.persistedCount} registros fuente`} />
                 <Chip label={`${data.logicalCount} actividades lógicas`} color="primary" variant="outlined" />
                 <Chip label={`${data.duplicateSourceRecords} duplicados vinculados`} variant="outlined" />
               </Stack>
 
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
                 {Object.entries(data.sourceCounts).map(([source, count]) => (
                   <Chip key={source} size="small" label={`${sourceLabel(source)}: ${count}`} />
                 ))}
