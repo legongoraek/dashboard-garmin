@@ -17,6 +17,8 @@ import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
 import SecurityRounded from "@mui/icons-material/SecurityRounded";
 import { Link as RouterLink } from "react-router-dom";
 
+import { FAQ, faqJsonLd } from "../data/faq";
+
 const ink = "#0B1210";
 const panel = "#121B18";
 const hairline = "rgba(232, 205, 160, 0.14)";
@@ -417,6 +419,29 @@ export default function LandingPage({ hasSession = false }) {
                 </Box>
               </Stack>
             </Stack>
+          </Container>
+        </Box>
+
+        <Box component="section" id="preguntas" aria-labelledby="faq-title" sx={{ py: { xs: 7, md: 10 }, borderTop: `1px solid ${hairline}` }}>
+          <Container maxWidth="md">
+            <Typography
+              id="faq-title"
+              component="h2"
+              sx={{ fontFamily: display, fontWeight: 700, fontSize: { xs: "1.9rem", md: "2.3rem" }, color: paper, mb: 3 }}
+            >
+              Preguntas frecuentes
+            </Typography>
+            <Stack spacing={2}>
+              {FAQ.map(({ q, a }) => (
+                <Box key={q} sx={{ p: 3, border: `1px solid ${hairline}`, borderRadius: "4px", bgcolor: panel }}>
+                  <Typography component="h3" sx={{ fontFamily: body, fontWeight: 700, color: paper, mb: 1 }}>
+                    {q}
+                  </Typography>
+                  <Typography sx={{ color: mist, fontFamily: body }}>{a}</Typography>
+                </Box>
+              ))}
+            </Stack>
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd() }} />
           </Container>
         </Box>
 
