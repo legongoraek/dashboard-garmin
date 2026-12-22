@@ -38,7 +38,17 @@ test("landing page does not import authenticated data services", async () => {
   assert.doesNotMatch(landing, /heatmapData/);
 });
 
-test("Vercel rewrites application routes to the empty SPA shell", async () => {
-  const config = JSON.parse(await readClientFile("vercel.json"));
-  assert.deepEqual(config.rewrites, [{ source: "/(.*)", destination: "/spa.html" }]);
+test("Vercel rewrites every application route, and only those, to the empty SPA shell", async () => {
+  const { rewrites } = JSON.parse(await readClientFile("vercel.json"));
+  const app = await readClientFile("src/App.jsx");
+  const patterns = rewrites.map(({ source }) =>
+    new RegExp(`^${source.replace(/:\w+(\([^)]*\))?/g, (_, group) => group ?? "[^/]+")}$`),
+  );
+  const isRewritten = (path) => patterns.some((pattern) => pattern.test(path));
+  const routes = [...app.matchAll(/path="(\/[^"]+)"/g)].map(([, path]) => path.replace(":id", "123"));
+
+  assert.ok(routes.length > 0);
+  for (const route of routes) assert.ok(isRewritten(route), `vercel.json does not serve ${route}`);
+  assert.ok(!isRewritten("/no-existe"));
+  assert.ok(rewrites.every(({ destination }) => destination === "/spa.html"));
 });

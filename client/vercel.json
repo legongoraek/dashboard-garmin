@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/spa.html" }
+    { "source": "/:page(login|dashboard|sources)", "destination": "/spa.html" },
+    { "source": "/:section(activities|imported)/:id", "destination": "/spa.html" }
   ]
 }
