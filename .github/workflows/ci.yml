@@ -9,9 +9,14 @@ on:
 permissions:
   contents: read
 
+# Cancel only superseded PR checks. Each push and manual run stays independent.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   client:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     defaults:
       run:
         working-directory: client
@@ -28,7 +33,7 @@ jobs:
       - run: npm run build
 
   server:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     defaults:
       run:
         working-directory: server
