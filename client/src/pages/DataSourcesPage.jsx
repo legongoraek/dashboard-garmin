@@ -21,7 +21,6 @@ import { useNavigate } from "react-router-dom";
 import LocalArchiveControls from "../components/LocalArchiveControls.jsx";
 import LocalMultisourceInsights from "../components/analytics/LocalMultisourceInsights.jsx";
 import { parseGpxToCanonical } from "../providers/gpxProvider.js";
-import { parseFitToCanonical } from "../providers/fitProvider.js";
 import {
   deleteCanonicalActivity,
   listCanonicalActivities,
@@ -133,12 +132,7 @@ export default function DataSourcesPage() {
     setMessage("");
 
     try {
-      let detail;
-      if (source === "fit") {
-        detail = await parseFitToCanonical(await file.arrayBuffer(), { fileName: file.name });
-      } else {
-        detail = parseGpxToCanonical(await file.text(), { source, fileName: file.name });
-      }
+      const detail = parseGpxToCanonical(await file.text(), { source, fileName: file.name });
       await saveCanonicalActivity(detail);
       setMessage(`${detail.activity.name || file.name} importada como ${detail.activity.source}.`);
       await refresh();
@@ -209,16 +203,6 @@ export default function DataSourcesPage() {
 
                 <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
                   <Box>
-                    <Typography fontWeight={700}>FIT</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      Decodificación binaria con @garmin/fitsdk y normalización canonical.
-                    </Typography>
-                  </Box>
-                  {statusChip(Boolean(providers.fit?.configured), false)}
-                </Stack>
-
-                <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
-                  <Box>
                     <Typography fontWeight={700}>Garmin Developer Program</Typography>
                     <Typography variant="body2" color="text.secondary">
                       Activity API / Health API. Requiere aprobación y credenciales emitidas por Garmin.
@@ -265,19 +249,18 @@ export default function DataSourcesPage() {
               <Stack spacing={2}>
                 <Typography variant="h6" fontWeight={800}>Importar actividad</Typography>
                 <Typography variant="body2" color="text.secondary">
-                  GPX, exports GPX de Komoot y archivos FIT se importan directamente al modelo canónico local.
+                  GPX y exports GPX de Komoot se importan directamente al modelo canónico local.
                 </Typography>
                 <FormControl size="small" sx={{ maxWidth: 260 }}>
                   <InputLabel id="source-label">Origen</InputLabel>
                   <Select labelId="source-label" value={source} label="Origen" onChange={(event) => setSource(event.target.value)}>
                     <MenuItem value="gpx">GPX</MenuItem>
                     <MenuItem value="komoot">Komoot GPX</MenuItem>
-                    <MenuItem value="fit">FIT</MenuItem>
                   </Select>
                 </FormControl>
                 <Button component="label" variant="outlined" startIcon={<UploadFileIcon />} sx={{ alignSelf: "flex-start" }}>
                   Seleccionar archivo
-                  <input hidden type="file" accept={source === "fit" ? ".fit" : ".gpx,application/gpx+xml"} onChange={handleFile} />
+                  <input hidden type="file" accept=".gpx,application/gpx+xml" onChange={handleFile} />
                 </Button>
               </Stack>
             </CardContent>

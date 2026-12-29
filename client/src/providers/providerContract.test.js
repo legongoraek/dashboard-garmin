@@ -19,7 +19,7 @@ test("provider descriptors expose stable capability flags", () => {
 });
 
 test("registry includes all architecture providers", () => {
-  for (const id of ["garmin", "garmin_official", "strava", "fit", "gpx", "komoot"]) {
+  for (const id of ["garmin", "garmin_official", "strava", "gpx", "komoot"]) {
     assert.ok(providerRegistry[id]);
   }
 });
