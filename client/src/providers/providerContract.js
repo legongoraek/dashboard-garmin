@@ -31,11 +31,6 @@ export const providerRegistry = Object.freeze({
     status: "requires_configuration",
     capabilities: { activities: true, oauth: true, live: true },
   }),
-  fit: createProviderDescriptor({
-    id: "fit",
-    label: "FIT file",
-    capabilities: { activities: true, fileImport: true },
-  }),
   gpx: createProviderDescriptor({
     id: "gpx",
     label: "GPX file",

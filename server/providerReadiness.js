@@ -29,12 +29,6 @@ export function buildProviderReadiness(
       garmin: { configured: true, mode: "legacy_personal" },
       strava: { ...strava, authorized: stravaAuthorized },
       garmin_official: officialGarminReadiness(env),
-      fit: {
-        configured: true,
-        mode: "file_import",
-        blocker: null,
-        sdk: "@garmin/fitsdk",
-      },
       gpx: { configured: true, mode: "file_import" },
       komoot: { configured: true, mode: "gpx_import" },
     },

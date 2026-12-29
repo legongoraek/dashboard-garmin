@@ -106,22 +106,3 @@ export function fitMessagesToCanonical(messages = {}, { fileName = "activity.fit
 
   return { activity, samples, trackPoints, raw: null };
 }
-
-export async function parseFitToCanonical(arrayBuffer, options = {}) {
-  const moduleName = "@garmin/fitsdk";
-  let sdk;
-  try {
-    sdk = await import(/* @vite-ignore */ moduleName);
-  } catch {
-    throw new Error("FIT import requires @garmin/fitsdk to be installed and bundled in the client build");
-  }
-
-  const { Decoder, Stream } = sdk;
-  const stream = Stream.fromArrayBuffer(arrayBuffer);
-  const decoder = new Decoder(stream);
-  if (!decoder.isFIT()) throw new Error("El archivo no es un FIT válido");
-  if (!decoder.checkIntegrity()) throw new Error("El archivo FIT no supera la verificación de integridad");
-  const { messages, errors } = decoder.read();
-  if (errors?.length) throw new Error(`FIT decode error: ${errors.join(", ")}`);
-  return fitMessagesToCanonical(messages, options);
-}

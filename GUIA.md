@@ -74,9 +74,9 @@ Flujo:
 2. **Login** (`/login`): tu email y password de Garmin Connect (cuenta personal, no la oficial de developer). Si tu cuenta tiene MFA activo, aparece un segundo campo para el código que Garmin te manda por correo.
    - Garmin bloquea temporalmente los intentos de login cuando detecta muchos requests desde la misma IP en poco tiempo (más común desde IPs de datacenter como Render) — si ves un error de "bloqueado temporalmente", espera unos minutos y reintenta. No es un bug de la app.
 3. **`/dashboard`**: resumen diario, sueño, HRV, entrenamientos, y el heatmap de rutas (`TrainingHeatmap`), construido sobre datos ya sincronizados/persistidos.
-4. **`/sources`**: conectar Strava (ver sección 1.1), importar archivos `.fit`/`.gpx`, ver estado de sincronización y de persistencia (IndexedDB local vs PostgreSQL si ya está activo), y hacer backup/restaurar/borrar tus datos locales.
+4. **`/sources`**: conectar Strava (ver sección 1.1), importar archivos `.gpx`, ver estado de sincronización y de persistencia (IndexedDB local vs PostgreSQL si ya está activo), y hacer backup/restaurar/borrar tus datos locales.
 5. **`/activities/:id`**: Activity Explorer para una actividad de Garmin (ruta, elevación, FC, velocidad, cadencia, potencia según disponibilidad).
-6. **`/imported/:id`**: mismo explorador para una actividad importada/canónica local (Strava, FIT, GPX, Komoot).
+6. **`/imported/:id`**: mismo explorador para una actividad importada/canónica local (Strava, GPX, Komoot).
 
 Datos sensibles (GPS exacto, biometría, recovery) se quedan en el área autenticada; la landing pública no los expone ni los consulta.
 
@@ -119,7 +119,7 @@ npm ci
 npm run dev           # http://localhost:5173
 ```
 
-Sin variables de entorno adicionales ya funciona: Garmin legacy (login con tu cuenta personal), FIT/GPX/Komoot por import de archivo, y persistencia en IndexedDB del navegador. Strava, Garmin oficial y Postgres quedan con su readiness en `false` hasta que configures lo de la sección 1.
+Sin variables de entorno adicionales ya funciona: Garmin legacy (login con tu cuenta personal), GPX/Komoot por import de archivo, y persistencia en IndexedDB del navegador. Strava, Garmin oficial y Postgres quedan con su readiness en `false` hasta que configures lo de la sección 1.
 
 Para validar que todo el workspace está sano antes de tocar nada:
 
